@@ -92,6 +92,19 @@ app.use(
 // -------------------------------------
 // API Routes
 // -------------------------------------
+app.get("/health", async (_req: Request, res: Response) => {
+  try {
+    if (mongoose.connection.readyState !== 1 || !mongoose.connection.db) {
+      return res.status(503).json({ status: "error", db: "disconnected" });
+    }
+
+    await mongoose.connection.db.admin().ping();
+    return res.status(200).json({ status: "ok", db: "connected" });
+  } catch {
+    return res.status(503).json({ status: "error", db: "ping_failed" });
+  }
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/my-hotels", myHotelRoutes);

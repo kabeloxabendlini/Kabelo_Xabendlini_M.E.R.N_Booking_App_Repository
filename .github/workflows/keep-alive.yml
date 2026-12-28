@@ -1,4 +1,4 @@
-name: Keep MongoDB Atlas Awake
+﻿name: Keep MongoDB Atlas Awake
 
 on:
   schedule:
@@ -8,9 +8,17 @@ on:
 jobs:
   ping:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        url:
+          - "https://onrender.com"
+          - "https://onrender.com"
+          - "https://kabelo-xabendlini-django-h-t-m-x-project.onrender.com/health"
+          - "https://my-next-js-app-zeta-three.vercel.app/api/health"
     steps:
       - name: Ping health endpoint
         run: |
           curl --fail --silent --show-error \
             --retry 3 --retry-delay 25 --retry-all-errors \
-            "https://onrender.com"
+            "${{ matrix.url }}"

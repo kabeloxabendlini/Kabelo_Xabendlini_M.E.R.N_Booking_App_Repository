@@ -14,8 +14,9 @@ jobs:
         url:
           - "https://onrender.com"
           - "https://onrender.com"
-          - "https://kabelo-xabendlini-django-h-t-m-x-project.onrender.com/health"
-          - "https://my-next-js-app-zeta-three.vercel.app/api/health"
+          - "https://onrender.com"
+          - "https://vercel.app"
+          - "https://vercel.app"
     steps:
       - name: Ping health endpoint
         run: |

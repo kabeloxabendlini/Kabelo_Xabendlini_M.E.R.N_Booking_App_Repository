@@ -11,15 +11,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        url:
-          - "https://onrender.com"
-          - "https://onrender.com"
-          - "https://onrender.com"
-          - "https://vercel.app"
-          - "https://vercel.app"
+        include:
+          - sub: kabelo-xabendlini-m-e-r-n-booking-app
+            host: onrender.com
+            path: /health
+          - sub: sample-mflix-backend
+            host: onrender.com
+            path: /health
+          - sub: kabelo-xabendlini-django-h-t-m-x-project
+            host: onrender.com
+            path: /health
+          - sub: my-next-js-app-zeta-three
+            host: vercel.app
+            path: /api/health
+          - sub: t3-final-project-l6bb
+            host: vercel.app
+            path: /api/health
     steps:
       - name: Ping health endpoint
         run: |
+          TARGET="https://${{ matrix.sub }}.${{ matrix.host }}${{ matrix.path }}"
+          echo "Pinging $TARGET"
           curl --fail --silent --show-error \
             --retry 3 --retry-delay 25 --retry-all-errors \
-            "${{ matrix.url }}"
+            "$TARGET"
